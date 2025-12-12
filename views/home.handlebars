@@ -1,0 +1,52 @@
+
+
+<section class="hero-carousel">
+  <div class="hero-carousel-inner" data-carousel>
+
+    {{!-- Slides --}}
+    {{#each banners}}
+      <div class="hero-slide {{#if @first}}is-active{{/if}}"
+           style="background-image: url('{{this.image}}');">
+        <div class="hero-slide-overlay"></div>
+
+        <div class="hero-slide-content container">
+          {{#if this.kicker}}
+            <p class="hero-kicker">{{this.kicker}}</p>
+          {{/if}}
+          <h2 class="hero-title">{{this.title}}</h2>
+
+          {{#if this.subtitle}}
+            <p class="hero-subtitle">{{this.subtitle}}</p>
+          {{/if}}
+
+          {{#if this.link}}
+            <a href="{{this.link}}" class="hero-btn">
+              {{this.buttonText}}
+            </a>
+          {{/if}}
+        </div>
+      </div>
+    {{/each}}
+
+    {{!-- Setinhas --}}
+    <button class="hero-arrow hero-arrow-prev" type="button" data-carousel-prev>&lsaquo;</button>
+    <button class="hero-arrow hero-arrow-next" type="button" data-carousel-next>&rsaquo;</button>
+
+    {{!-- Bolinhas --}}
+    <div class="hero-dots">
+      {{#each banners}}
+        <button class="hero-dot {{#if @first}}is-active{{/if}}" type="button" data-carousel-dot="{{@index}}"></button>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<section class="category-cards container">
+  {{#each categories}}
+    <a class="category-card" href="{{this.link}}">
+      <img src="{{this.image}}" alt="{{this.title}}">
+    </a>
+  {{/each}}
+</section>
+
+

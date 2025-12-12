@@ -1,0 +1,500 @@
+@font-face {
+  font-family: 'Foremost';
+  src: url('../fonts/HEROEAU ELEGANT DEMO.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --pink-main: #ffb9cf;
+  --pink-light: #ffffff;
+  --pink-strong: #ff7a9e;
+  --text-main: #ab3f5a;
+  --bg-body: #ffe2e2;
+  --font-main: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-body);
+  color: #555;
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Top bar */
+.top-bar {
+  background-color: var(--pink-strong);
+  color: #fff;
+  text-align: center;
+  font-size: 0.75rem;
+  padding: 6px 8px;
+  letter-spacing: 0.08em;
+}
+
+/* Header main */
+.site-header {
+  border-bottom: 1px solid #ffe0eb;
+  position: relative; /* <-- adicionado para que a lupa absoluta se baseie aqui */
+}
+
+/* Header: usar grid para três áreas (left / center / right) */
+.header-main {
+  display: grid;
+  grid-template-columns: 180px 1fr 180px;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  /* position: relative;  <-- remova/commentar esta linha se presente */
+}
+
+/* garante que a área direita fique em linha e não empilhe */
+.header-right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap; /* evita quebra vertical */
+}
+
+/* lados: mantêm conteúdo alinhado sem crescer */
+.header-left {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+/* logo fica no centro da coluna do meio, sem ser afetada pelos lados */
+.header-logo {
+  justify-self: center;
+  text-align: center;
+}
+
+/* cada grupo de ícones fica horizontal e com espaço entre os itens */
+.social-icons,
+.user-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+/* remove sublinhado e herda cor para todos os links do header */
+.header-logo a,
+.social-icons a,
+.user-icons a {
+  text-decoration: none;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* tamanho do logo mais contido */
+.logo-main {
+  font-family: 'Foremost', cursive;
+  font-size: 2.8rem; /* reduzido para não ficar enorme */
+  line-height: 1;
+  color: var(--text-main);
+}
+
+.logo-sub {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.9rem; /* aumentar aqui */
+  line-height: 1;
+  padding: 6px;
+}
+
+/* Social + user icons */
+.social-icons a,
+.user-icons a {
+  font-size: 1.4rem; /* aumentar aqui */
+  display: inline-block;
+  line-height: 1;
+  padding: 4px;
+}
+
+/* Menu */
+.main-nav {
+  background-color: var(--pink-light);
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  padding: 10px 0;
+}
+
+.nav-list a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #ab3f5a;
+}
+
+/* garante que o popup esteja posicionado relativamente ao grupo de ícones */
+.user-icons {
+  position: relative; /* <-- importante para que .account-popup seja absolute e não quebre o layout */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* popup de conta: absolute, pequeno e fora do fluxo */
+.account-popup {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translate(-50%, -6px);
+  width: 360px;                 /* ficou menor que antes */
+  max-width: calc(100vw - 32px);
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 14px;                /* menos padding */
+  box-shadow: 0 10px 30px rgba(30,30,60,0.12);
+  border: 1px solid rgba(0,0,0,0.06);
+  z-index: 1200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+  box-sizing: border-box;
+  right: auto;                     /* garante que não haja conflito com right */
+}
+
+/* quando ativo: sobe para posição natural (baixo do ícone) mantendo centralização */
+.account-popup.active {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+/* fallback JS / atributo hidden — manter invisível sem afetar fluxo */
+.account-popup[hidden] {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -6px);
+}
+
+/* garante que o conteúdo interno não exceda o popup */
+.account-popup .account-form,
+.account-popup .account-form * {
+  box-sizing: border-box;
+}
+
+/* inputs, labels e botões dentro do popup */
+.account-popup .account-form label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted, #6b6b6b);
+  margin-bottom: 8px;
+}
+
+.account-popup .account-form input {
+  width: 140%;              /* input maior e proporcional ao popup */
+  max-width: 140%;
+  display: block;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  margin-top: 6px;
+  border: 1px solid rgba(0,0,0,0.09);
+  border-radius: 6px;
+  font-size: 1rem;             /* leve aumento */
+}
+
+/* layout interno: labels em coluna, inputs com largura controlada */
+.account-popup .account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+/* centralizar visualmente os inputs dentro do popup (opcional) */
+.account-popup .account-form input,
+.account-popup .account-form label {
+  margin-left: 0;
+}
+
+/* ações: mantém Entrar à esquerda e Criar conta à direita */
+.account-popup .account-actions {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* diminuir visualmente "Criar conta" e restaurar cor anterior (accent) */
+.account-popup .btn-link {
+  font-size: 15px;
+  color: var(--accent, #c75a78); /* forçar cor de destaque anterior */
+  text-decoration: none;
+  padding: 4px 6px;
+}
+
+.account-popup .btn {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  background: var(--accent, #c75a78);
+  color: #fff;
+  cursor: pointer;
+}
+
+/* evita que o botão da conta seja coberto visualmente */
+.icon-button.account-toggle {
+  position: relative;
+  z-index: 1300;
+}
+
+/* cor e tamanho do ícone de conta (usa currentColor do SVG) */
+.icon-button.account-toggle {
+  color: var(--pink-strong);
+  background: transparent;       /* garantir sem fundo */
+  border: none;
+  padding: 8px;                  /* um pouco maior para click target */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 6px;            /* mantém canto arredondado se houver background */
+  box-shadow: none;              /* remove sombra que pode parecer um quadrado */
+  outline: none;                 /* remove outline padrão do browser visual */
+}
+
+/* remove qualquer fundo/quadrado rosa no ícone da conta em todos os estados */
+.icon-button.account-toggle,
+.icon-button.account-toggle:hover,
+.icon-button.account-toggle:focus,
+.icon-button.account-toggle:active,
+.icon-button.account-toggle:focus-visible {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* também garantir que links/ancoras do grupo de ícones não recebam fundo ao focar */
+.user-icons a,
+.user-icons a:hover,
+.user-icons a:focus,
+.user-icons a:active,
+.social-icons a,
+.social-icons a:hover,
+.social-icons a:focus,
+.social-icons a:active {
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* se quiser feedback visual mínimo sem quadrado, use um anel suave (opcional)
+   remova este bloco se não quiser nenhum feedback */
+.icon-button.account-toggle:focus-visible {
+  box-shadow: 0 0 0 4px rgba(255,122,158,0.08) !important;
+}
+
+/* aumentar SVG para ficar mais visível */
+.icon-button.account-toggle .icon-user {
+  width: 28px;
+  height: 28px;
+  display: block;
+  line-height: 0;
+}
+
+/* estilo do saudação de usuário no header (antes do ícone) */
+.header-right .user-greeting {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 10px;
+  font-size: 0.95rem;
+  color: var(--accent, #c75a78);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* reduz o espaçamento entre greeting e ícones em telas pequenas */
+@media (max-width: 520px) {
+  .header-right .user-greeting { display: none; } /* opcional: esconder em mobile */
+}
+
+/* responsivo */
+@media (max-width: 480px) {
+  .account-popup {
+    right: 8px;
+    left: 8px;
+    width: auto;
+  }
+}
+
+/* responsivo - evita empilhamento em telas médias */
+@media (max-width: 920px) {
+  .header-main {
+    grid-template-columns: 140px 1fr 140px;
+  }
+}
+
+/* Responsivo básico */
+@media (max-width: 768px) {
+  .header-main {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .nav-list {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+
+/* responsividade: em telas pequenas, volta a layout flex/coluna */
+@media (max-width: 720px) {
+  .header-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .header-left,
+  .header-right {
+    width: auto;
+    justify-content: center;
+  }
+
+  .icon-button { font-size: 1.6rem; }
+  .social-icons a, .user-icons a { font-size: 1.1rem; }
+}
+
+/* estilo minimalista da lupa (esquerda dentro do header) */
+.header-left .icon-button.icon-search {
+  font-size: 1.05rem;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid rgba(171,63,90,0.12);
+  color: var(--text-main);
+  box-shadow: none;
+  padding: 0;
+  margin-left: 0; /* garante que fique colado ao início da célula */
+}
+
+/* opcional: mover a lupa para o canto esquerdo absoluto da barra do header
+   Para usar, adicione a classe "corner" ao botão no partial: 
+   <button class="icon-button icon-search corner" ...>
+*/
+.icon-button.icon-search.corner {
+  position: absolute;
+  left: 14px;               /* ajuste para ficar colado à borda */
+  top: 31%;
+  transform: translateY(-50%);
+  z-index: 30;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* img dentro do botão */
+.icon-button.icon-search.corner .icon-search-img {
+  display: block;
+  width: 40px;    /* tamanho do ícone - ajuste aqui */
+  height: 40px;
+  object-fit: contain;
+}
+
+/* Se quiser o botão com fundo circular */
+.icon-button.icon-search.corner {
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9); /* opcional */
+  box-shadow: none;
+}
+
+.search-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 230, 240, 0.9);
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(6px);
+  animation: fadeDown 0.25s ease-out;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.search-form {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 600px;
+  
+}
+
+.search-form input {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid #ffbcd4;
+  font-size: 1rem;
+}
+
+.btn-search-submit {
+  background: #ff8fb7;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+}
+
+.btn-search-submit:hover {
+  background: #ff6fa7;
+}
+
+[hidden] {
+  display: none !important;
+}
+

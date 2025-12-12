@@ -1,0 +1,107 @@
+<link rel="stylesheet" href="src/css/global.css">
+<script src="src/js/carousel.js"></script>
+
+<header class="site-header">
+  <!-- logotipo + ícones -->
+  <div class="header-main container">
+    <div class="header-left">
+      <button class="icon-button icon-search corner" aria-label="Buscar">
+        <img src="{{assetPrefix}}/img/search.png" alt="Buscar" class="icon-search-img">
+      </button>
+    </div>
+
+    <div class="header-logo">
+      <a href="{{basePath}}/" class="logo-link" aria-label="Home">
+        <span class="logo-main">MaryLand</span>
+        <span class="logo-sub">Store</span>
+      </a>
+    </div>
+
+    <div class="header-right">
+      <!-- placeholder para mostrar "Bem vindo, fulano" quando logado -->
+      <span class="user-greeting">{{userGreeting}}</span>
+      <div class="user-icons">
+        <button type="button" class="icon-button account-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Minha conta">
+          <!-- SVG usa currentColor para permitir coloração via CSS -->
+          <svg class="icon icon-user" viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="20" height="20">
+            <path fill="currentColor" d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-4.418 0-8 2.239-8 5v1h16v-1c0-2.761-3.582-5-8-5z"/>
+          </svg>
+        </button>
+
+        <div class="account-popup" id="accountPopup" hidden>
+          <form class="account-form" action="login.php" method="post" novalidate>
+            <label>
+              Email / CNPJ
+              <input type="email" name="email" required autocomplete="username">
+            </label>
+            <label>
+              Senha
+              <input type="password" name="password" required autocomplete="current-password">
+            </label>
+            <div class="account-actions">
+              <button type="submit" class="btn">Entrar</button>
+              <a class="btn-link" href="register.php">Criar conta</a>
+            </div>
+          </form>
+        </div>
+
+        <a href="/wishlist" aria-label="Wishlist">♡</a>
+        <a href="/cart" aria-label="Carrinho">🛒</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- menu principal -->
+  <nav class="main-nav">
+    <ul class="nav-list container">
+      <li><a href="{{basePath}}/index.php">HOME</a></li>
+      <li><a href="shop.php">PRODUTOS</a></li>
+      <li><a href="{{assetPrefix}}/about.html">ABOUT</a></li>
+      <li><a href="{{assetPrefix}}/faqs.html">FAQS</a></li>
+      {{sellerMenu}}
+    </ul>
+  </nav>
+  <!-- SEARCH POPUP -->
+<div class="search-popup" id="searchPopup" hidden>
+  <form action="shop.php" method="GET" class="search-form">
+    <input 
+      type="text" 
+      name="search" 
+      placeholder="Buscar produtos..."
+      autofocus
+    >
+    <button type="submit" class="btn-search-submit">Buscar</button>
+  </form>
+</div>
+</header>
+
+<!-- pequeno script inline para abrir/fechar o popup -->
+<script>
+  (function () {
+    const btn = document.querySelector('.account-toggle');
+    const popup = document.querySelector('.account-popup');
+    if (!btn || !popup) return;
+    btn.addEventListener('click', function (e) {
+      const open = popup.classList.toggle('active');
+      popup.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      e.stopPropagation();
+    });
+    // fecha ao clicar fora
+    document.addEventListener('click', function (e) {
+      if (!popup.contains(e.target) && !btn.contains(e.target)) {
+        popup.classList.remove('active');
+        popup.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    // fecha com Esc
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        popup.classList.remove('active');
+        popup.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+</script>

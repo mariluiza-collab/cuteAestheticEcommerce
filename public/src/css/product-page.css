@@ -1,0 +1,91 @@
+.product-page {
+  margin-top: 60px;
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+/* COLUNA ESQUERDA (IMAGEM GRANDE) */
+.product-gallery {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+}
+
+.product-main-img {
+  width: 100%;
+  max-width: 600px;
+  object-fit: contain;
+  border-radius: 16px;
+  background: #fff;
+}
+
+/* COLUNA DIREITA (INFORMAÇÕES) */
+.product-info {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+    padding-top: 150px;
+}
+
+/* BOTÕES */
+.product-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.add-cart {
+background: var(--accent, #c75a78);
+  color: #fff;
+}
+
+.buy-now {
+background: var(--accent, #8f2040);
+  color: #fff;
+}
+
+.product-link {
+  color: #ff4f86;       /* mesma cor que você usa no card */
+  text-decoration: none;
+}
+
+.product-link:hover {
+  color: #ff2a6f;
+  text-decoration: none;
+}
+
+.breadcrumb {
+  font-size: 0.9rem;
+  color: #ff7faf;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+    margin-bottom: 30px;   
+    margin-left: 70px; 
+}
+
+.breadcrumb a {
+  color: #ff4f86;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb .current {
+  color: #b84a70;
+  font-weight: 600;
+}

@@ -1,0 +1,17 @@
+{
+    "name": "juvia/cute-aesthetic-ecommerce",
+    "autoload": {
+        "psr-4": {
+            "Juvia\\CuteAestheticEcommerce\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Marilu",
+            "email": "flaminaschannel@gmail.com"
+        }
+    ],
+    "require": {
+        "xamin/handlebars.php": "^0.10.4"
+    }
+}
